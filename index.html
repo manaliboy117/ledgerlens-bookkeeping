@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="An anonymised interactive bank bookkeeping and reconciliation portfolio project.">
+  <title>LedgerLens | Bank Bookkeeping & Reconciliation</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#"><span class="brand-mark">L</span><span>LedgerLens<small>BOOKKEEPING PORTFOLIO</small></span></a>
+  <nav><a href="#recruiter">Recruiter tour</a><a href="#overview">Insights</a><a href="#transactions">Ledger</a><a href="#controls">Controls</a><a href="#about">About</a></nav>
+  <span class="privacy-pill"><i></i> ANONYMISED DEMO DATA</span>
+</header>
+<main>
+  <section class="hero">
+    <div class="eyebrow">ACCOUNTING OPERATIONS · CASE STUDY</div>
+    <h1>Bank Bookkeeping &<br><em>Transaction Reconciliation</em></h1>
+    <p>Explore a multi-bank bookkeeping case study: transaction classification, receipt and payment reviews, exception handling, and practical double-entry controls.</p>
+    <div class="hero-meta"><span>3 bank accounts</span><b>·</b><span>837 transfer-related records</span><b>·</b><span>Nov 2023 – Dec 2024</span></div>
+  </section>
+
+  <section id="recruiter" class="section recruiter-section">
+    <div class="section-head"><div><div class="eyebrow">START HERE / RECRUITER EXPERIENCE</div><h2>See how I think like an accounting operator.</h2></div><span class="tag blue">3-minute guided tour</span></div>
+    <div class="recruiter-grid">
+      <article class="panel tour-panel"><div class="eyebrow">THE WORKFLOW</div><h3>From bank activity to controlled books</h3>
+        <ol class="tour-steps"><li><b>Inspect</b><span>Explore a real-world style transaction register across three anonymised accounts.</span></li><li><b>Classify</b><span>Review provisional treatment and identify what evidence is still missing.</span></li><li><b>Decide</b><span>Test your judgement in the mini case challenge on the right.</span></li><li><b>Control</b><span>See how clearing, suspense and cross-account matching prevent misstatement.</span></li></ol>
+        <div class="skill-strip"><span>Bank reconciliation</span><span>Double-entry logic</span><span>Exception handling</span><span>Excel reporting</span><span>Audit trail mindset</span></div>
+      </article>
+      <article class="panel challenge-panel"><div class="eyebrow">INTERACTIVE CASE CHALLENGE</div><h3 id="challenge-title">A receipt arrives without a clear purpose.</h3><p id="challenge-prompt">A bank credit is visible, but the narration does not establish whether it is sales, a loan, a refund or a transfer. What is the safest first treatment?</p>
+        <div id="challenge-options" class="challenge-options"></div><div id="challenge-feedback" class="challenge-feedback" aria-live="polite">Choose an answer to reveal the accounting reasoning.</div>
+        <div class="challenge-footer"><span id="challenge-progress">Case 1 of 3</span><button class="button secondary" id="next-challenge" disabled>Next case →</button></div>
+      </article>
+    </div>
+    <div class="proof-grid"><article><span class="proof-icon">01</span><b>Operational thinking</b><p>Does not equate every bank credit with revenue or every debit with an expense.</p></article><article><span class="proof-icon">02</span><b>Evidence-led judgement</b><p>Uses supporting documents and counterparty confirmation before final posting.</p></article><article><span class="proof-icon">03</span><b>Review discipline</b><p>Separates classified items from open exceptions and preserves a review trail.</p></article></div>
+  </section>
+
+  <section id="overview" class="section">
+    <div class="section-head"><div><div class="eyebrow">01 / OVERVIEW</div><h2>Portfolio snapshot</h2></div><span class="muted" id="data-status">Loading dataset…</span></div>
+    <div class="kpi-grid">
+      <article class="kpi"><span>Transactions reviewed</span><strong id="kpi-count">—</strong><small>Transfer-related entries</small></article>
+      <article class="kpi"><span>Total receipts</span><strong id="kpi-in">—</strong><small id="kpi-in-count">—</small></article>
+      <article class="kpi"><span>Total payments</span><strong id="kpi-out">—</strong><small id="kpi-out-count">—</small></article>
+      <article class="kpi"><span>Review required</span><strong id="kpi-review">—</strong><small>Exceptions and classification checks</small></article>
+    </div>
+    <div class="overview-grid">
+      <article class="panel chart-panel"><div class="panel-title"><div><span class="eyebrow">MONTHLY MOVEMENT</span><h3>Receipts vs payments</h3></div><span class="legend"><i class="in-dot"></i>Receipts <i class="out-dot"></i>Payments</span></div><div id="monthly-chart" class="chart"></div></article>
+      <article class="panel"><div class="panel-title"><div><span class="eyebrow">CHANNEL MIX</span><h3>Payment methods</h3></div></div><div id="channel-chart" class="channel-list"></div></article>
+    </div>
+  </section>
+
+  <section id="transactions" class="section">
+    <div class="section-head"><div><div class="eyebrow">02 / TRANSACTION REGISTER</div><h2>Explore transactions</h2></div><button id="export-btn" class="button secondary">↓ Export filtered CSV</button></div>
+    <div class="filters panel">
+      <label class="search-label">Search transactions<input id="search" type="search" placeholder="Search alias, reference, treatment…"></label>
+      <label>Account<select id="account"><option value="">All accounts</option></select></label>
+      <label>Direction<select id="direction"><option value="">All</option><option>Received</option><option>Paid out</option></select></label>
+      <label>Channel<select id="channel"><option value="">All channels</option></select></label>
+      <label>Review status<select id="status"><option value="">All statuses</option><option>Review required</option><option>Classified – provisional</option></select></label>
+      <button id="reset-btn" class="button ghost">Reset</button>
+    </div>
+    <div class="table-meta"><span id="result-count">—</span><span>Click a row to inspect bookkeeping treatment</span></div>
+    <div class="table-wrap panel">
+      <table><thead><tr><th data-sort="Date">Date ↕</th><th data-sort="Bank_Account">Account ↕</th><th data-sort="Direction">Type ↕</th><th data-sort="Channel">Channel ↕</th><th>Reference</th><th data-sort="Amount_INR" class="numeric">Amount ↕</th><th>Counterparty</th><th>Status</th></tr></thead><tbody id="transaction-body"></tbody></table>
+      <div id="empty" class="empty" hidden>No transactions match these filters.</div>
+      <div class="pagination"><button id="prev" class="button ghost">← Previous</button><span id="page-label"></span><button id="next" class="button ghost">Next →</button></div>
+    </div>
+    <div id="detail" class="detail panel" hidden></div>
+  </section>
+
+  <section id="controls" class="section">
+    <div class="section-head"><div><div class="eyebrow">03 / BOOKKEEPING CONTROLS</div><h2>How exceptions are handled</h2></div></div>
+    <div class="control-grid">
+      <article class="control-card"><span class="control-num">01</span><h3>Unidentified receipts</h3><p>Keep incoming funds in an unallocated receipts or clearing account until remitter and business purpose are supported.</p><span class="tag amber">Evidence required</span></article>
+      <article class="control-card"><span class="control-num">02</span><h3>Possible own-account transfers</h3><p>Match the debit and credit legs across accounts. Use an inter-bank transfer clearing account, not income or expense.</p><span class="tag blue">Match both legs</span></article>
+      <article class="control-card"><span class="control-num">03</span><h3>Unidentified payments</h3><p>Keep the payment in a suspense or clearing account until the beneficiary and transaction purpose are verified.</p><span class="tag amber">Open exception</span></article>
+      <article class="control-card"><span class="control-num">04</span><h3>Counterparty grouping</h3><p>Similar or abbreviated bank narrations are grouped provisionally. Confirm legal identity before finalising vendor/customer records.</p><span class="tag blue">Identity check</span></article>
+    </div>
+  </section>
+
+  <section id="about" class="section about">
+    <div><div class="eyebrow">04 / PROJECT NOTES</div><h2>Practical bookkeeping, not just data entry.</h2></div>
+    <div class="about-copy"><p>This project demonstrates how bank statement activity can be converted into a structured transaction register, reviewed for exceptions, and prepared for controlled bookkeeping.</p><p><b>Skills demonstrated:</b> transaction data cleaning, bank reconciliation workflow, receipt and payment classification, counterparty review, Excel reporting, exception management, and double-entry journal logic.</p><p class="notice"><b>Data and scope note:</b> This is an anonymised portfolio dataset based on transfer-related extracts from three bank statements. It is not a complete general ledger, bank-certified reconciliation, or audited report. Bank narrations alone do not prove transaction purpose or legal identity. No unsupported item is treated as confirmed revenue or expense.</p><p class="footer-note">Built as a static GitHub Pages project · No login · No external data collection · No third-party libraries</p></div>
+  </section>
+</main>
+<footer><span>LEDGERLENS · ACCOUNTING PORTFOLIO</span><span>ANONYMISED CASE STUDY</span></footer>
+<script src="app.js"></script><script src="recruiter.js"></script>
+</body></html>
